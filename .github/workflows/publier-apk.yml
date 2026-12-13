@@ -1,0 +1,21 @@
+# Publie l'APK décrit dans apk.env : téléchargement, contrôle de l'empreinte, puis release.
+name: Publier l'APK
+on:
+  push:
+    branches: [main]
+    paths: [apk.env]
+permissions:
+  contents: write
+jobs:
+  publier:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          . ./apk.env
+          curl -fL --retry 3 -o MoyenneLive.apk "$URL"
+          echo "$SHA256  MoyenneLive.apk" | sha256sum -c -
+          gh release create "v$VERSION" MoyenneLive.apk --title "MoyenneLive $VERSION" --notes "Installation : https://apk-moyennelive.decraemer.org"
