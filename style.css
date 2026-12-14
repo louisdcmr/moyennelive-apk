@@ -26,3 +26,7 @@ footer{border-top:1px solid var(--line);margin-top:40px;color:var(--muted);font-
 .steps>li::before{content:counter(s);position:absolute;left:18px;top:16px;width:30px;height:30px;border-radius:50%;background:var(--text);color:var(--bg);font-weight:700;display:grid;place-items:center}
 .steps strong{display:block}.steps p{margin:4px 0 0}
 details ol{padding-left:22px;margin-top:0}
+.iphone{background:var(--card);border:1px solid var(--line);border-radius:18px;margin:28px 0 0;padding:20px}
+.iphone h2{margin:0}.iphone p{margin:4px 0 0}
+.hero .badge{display:inline-block;margin-top:16px;border-radius:9px}.hero .badge img{display:block;border-radius:0}
+.badge:focus-visible{outline:3px solid #4b8bf5;outline-offset:3px}
